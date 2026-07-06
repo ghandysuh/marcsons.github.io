@@ -3,45 +3,80 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MARCSONS MENU</title>
+  <title>MARCSONS HOTELS & RESORTS - MENU</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style>
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen font-sans antialiased">
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-teal-500/30">
 
-  <!-- TOP HEADER -->
-  <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 p-4 flex flex-col items-center justify-center gap-2 shadow-lg">
-    <img id="logo" src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=100" class="w-12 h-12 rounded-full object-cover border-2 border-teal-500" alt="Logo">
-    <h1 class="text-xl font-black tracking-wider text-teal-400">MARCSONS HOTELS & RESORTS</h1>
-    <p class="text-xs text-slate-400 tracking-widest uppercase">Digital Menu</p>
+  <!-- PREMIUM TOP HEADER (ENLARGED BRANDING) -->
+  <header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-slate-900/60 p-6 flex flex-col items-center justify-center gap-3 shadow-xl">
+    
+    <!-- Large, Premium Logo Container -->
+    <div class="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 border-2 border-teal-500/30 p-1 flex items-center justify-center shadow-lg shadow-teal-500/5">
+      <img id="logo" src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=200" class="w-full h-full object-cover rounded-xl" alt="Marcsons Logo">
+      <div class="absolute -bottom-1 -right-1 bg-teal-500 text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded-md uppercase tracking-wider shadow">M</div>
+    </div>
+
+    <div class="text-center">
+      <h1 class="text-2xl font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-emerald-400 to-teal-500 uppercase">MARCSONS</h1>
+      <p class="text-[10px] text-slate-400 tracking-[0.2em] uppercase font-bold mt-1">Hotels & Resorts</p>
+    </div>
+
+    <div class="flex items-center gap-2 bg-slate-900/60 px-3 py-1 rounded-full border border-slate-800/50">
+      <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <p class="text-[9px] text-slate-400 tracking-widest uppercase font-bold">Digital Dining Menu</p>
+    </div>
   </header>
 
   <main class="max-w-md mx-auto p-4 pb-24">
-    <!-- SEARCH BAR -->
+    
+    <!-- SLEEK SEARCH BAR -->
     <div class="mb-6 relative">
-      <input type="text" id="search" oninput="handleSearch()" placeholder="Search items..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-teal-500 transition-colors shadow-inner">
+      <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-slate-500">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+      </div>
+      <input type="text" id="search" oninput="handleSearch()" placeholder="Search cuisine or spirits..." class="w-full bg-slate-900/80 border border-slate-800 rounded-2xl pl-12 pr-4 py-3.5 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/10 transition-all shadow-inner">
     </div>
 
-    <!-- TABS -->
-    <div id="main-tabs" class="flex gap-2 overflow-x-auto no-scrollbar mb-6 pb-1"></div>
+    <!-- MAIN CATEGORY SELECTION TABS -->
+    <div id="main-tabs" class="flex gap-2.5 overflow-x-auto no-scrollbar mb-5 pb-1"></div>
+
+    <!-- SUBCATEGORY FILTER PILLS -->
     <div id="sub-tabs" class="flex gap-2 overflow-x-auto no-scrollbar mb-6 pb-1 hidden"></div>
 
-    <!-- ITEMS GRID -->
+    <!-- HIGHSPEED MENU GRID -->
     <div id="menu-grid" class="grid grid-cols-2 gap-4">
-      <div class="col-span-2 text-center py-12 text-slate-400">Loading fine dishes...</div>
+      <div class="col-span-2 text-center py-12 text-slate-500 text-sm tracking-wider">Preparing exquisite selections...</div>
     </div>
+
   </main>
 
   <script>
-    // CRITICAL: Replace the link inside the quotes below with your Google Script URL from Step 1!
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz6wceJ9RWgZIQdC_LRWrPqrU1Tr-3UWURrBcE3A_brqlth8cUrCQ5ya-me8YxJbAU9/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwqC80wSPh85zsh2g6oRjexuYd1YtMh39P6Tvh0H1792PtoL_Zshc7Z3Y8qS_wG6Kj7/exec";
 
     let rawMenuData = [];
     let currentMainCategory = "";
     let currentSubcategory = "";
+
+    function getSmartImage(itemName, sheetImage) {
+      if (sheetImage && sheetImage.trim() !== "") return sheetImage;
+      
+      const name = itemName.toLowerCase();
+      if (name.includes("guinness")) return "http://googleusercontent.com/image_collection/image_retrieval/12751115642952096890_0";
+      if (name.includes("heineken")) return "http://googleusercontent.com/image_collection/image_retrieval/6040879270417739794_0";
+      if (name.includes("hennessy")) return "http://googleusercontent.com/image_collection/image_retrieval/11028324037274465955_0";
+      if (name.includes("black label") || name.includes("johnnie walker")) return "http://googleusercontent.com/image_collection/image_retrieval/8349676254239584512_0";
+      if (name.includes("chicken")) return "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400";
+      if (name.includes("fish")) return "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400";
+      if (name.includes("salad")) return "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400";
+      if (name.includes("cake") || name.includes("dessert")) return "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400";
+      
+      return "https://images.unsplash.com/photo-1544025162-d76694265947?w=400";
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       fetch(SCRIPT_URL)
@@ -50,7 +85,7 @@
           rawMenuData = data;
           initializeMenu();
         }).catch(err => {
-          document.getElementById('menu-grid').innerHTML = `<div class="col-span-2 text-center py-12 text-red-400">Error loading menu data.</div>`;
+          document.getElementById('menu-grid').innerHTML = `<div class="col-span-2 text-center py-12 text-red-400 text-sm">Connection error. Please try again.</div>`;
         });
     });
 
@@ -58,7 +93,7 @@
       let mainCategories = [...new Set(rawMenuData.map(item => item.mainCategory))].filter(Boolean);
       let tabsHtml = mainCategories.map((cat, i) => {
         if(i === 0) currentMainCategory = cat;
-        return `<button onclick="setMainCategory('${cat}')" id="main-tab-${cat}" class="main-tab-btn whitespace-nowrap px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-800 text-slate-400">${cat}</button>`;
+        return `<button onclick="setMainCategory('${cat}')" id="main-tab-${cat}" class="main-tab-btn whitespace-nowrap px-5 py-3 rounded-2xl font-extrabold text-sm border border-slate-900 bg-slate-900 text-slate-400 transition-all duration-200">${cat}</button>`;
       }).join('');
       document.getElementById('main-tabs').innerHTML = tabsHtml;
       setMainCategory(currentMainCategory);
@@ -69,10 +104,10 @@
       currentSubcategory = "";
       
       document.querySelectorAll('.main-tab-btn').forEach(btn => {
-        btn.className = "main-tab-btn whitespace-nowrap px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-800 text-slate-400";
+        btn.className = "main-tab-btn whitespace-nowrap px-5 py-3 rounded-2xl font-extrabold text-sm border border-slate-900 bg-slate-900 text-slate-400 transition-all duration-200 shadow-sm";
       });
       let activeBtn = document.getElementById(`main-tab-${cat}`);
-      if(activeBtn) activeBtn.className = "main-tab-btn whitespace-nowrap px-5 py-2.5 rounded-xl font-bold text-sm bg-teal-500 text-slate-900";
+      if(activeBtn) activeBtn.className = "main-tab-btn whitespace-nowrap px-5 py-3 rounded-2xl font-extrabold text-sm border border-teal-500/20 bg-gradient-to-b from-teal-500 to-teal-600 text-slate-950 font-black shadow-lg shadow-teal-500/10 scale-[1.02]";
 
       let filteredItems = rawMenuData.filter(item => item.mainCategory === cat);
       let subCategories = [...new Set(filteredItems.map(item => item.subcategory))].filter(Boolean);
@@ -80,9 +115,9 @@
       let subTabsContainer = document.getElementById('sub-tabs');
       if (subCategories.length > 0) {
         subTabsContainer.classList.remove('hidden');
-        let subHtml = `<button onclick="setSubcategory('')" id="sub-tab-all" class="sub-tab-btn whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold bg-teal-500/10 text-teal-400 border border-teal-500/20">All</button>`;
+        let subHtml = `<button onclick="setSubcategory('')" id="sub-tab-all" class="sub-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 border border-teal-500/30 bg-teal-500/10 text-teal-400">All</button>`;
         subHtml += subCategories.map(sub => {
-          return `<button onclick="setSubcategory('${sub}')" id="sub-tab-${sub}" class="sub-tab-btn whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">${sub}</button>`;
+          return `<button onclick="setSubcategory('${sub}')" id="sub-tab-${sub}" class="sub-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 border border-slate-800 bg-slate-900 text-slate-400">${sub}</button>`;
         }).join('');
         subTabsContainer.innerHTML = subHtml;
       } else {
@@ -94,11 +129,11 @@
     function setSubcategory(sub) {
       currentSubcategory = sub;
       document.querySelectorAll('.sub-tab-btn').forEach(btn => {
-        btn.className = "sub-tab-btn whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700";
+        btn.className = "sub-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 border border-slate-800 bg-slate-900 text-slate-400";
       });
       let activeId = sub ? `sub-tab-${sub}` : 'sub-tab-all';
       let activeBtn = document.getElementById(activeId);
-      if(activeBtn) activeBtn.className = "sub-tab-btn whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold bg-teal-500/10 text-teal-400 border border-teal-500/20";
+      if(activeBtn) activeBtn.className = "sub-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 border border-teal-500/30 bg-teal-500/10 text-teal-400 shadow-md shadow-teal-500/5";
       renderGrid();
     }
 
@@ -112,26 +147,28 @@
       });
 
       if(filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-2 text-center py-12 text-slate-500 text-sm">No items found.</div>`;
+        grid.innerHTML = `<div class="col-span-2 text-center py-16 text-slate-600 text-sm tracking-wide font-medium">No premium selections found.</div>`;
         return;
       }
 
       grid.innerHTML = filtered.map(item => {
-        let imgUrl = item.image ? item.image : "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=300";
+        let finalImg = getSmartImage(item.itemName, item.image);
+        let formattedPrice = Number(item.price).toLocaleString();
+
         return `
-          <div class="bg-slate-800/60 border border-slate-800 rounded-2xl overflow-hidden flex flex-col shadow-md group">
-            <div class="relative aspect-square overflow-hidden bg-slate-900">
-              <img src="${imgUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-              <div class="absolute bottom-2 right-2 bg-slate-950/80 backdrop-blur-md px-2 py-1 rounded-lg text-xs font-black text-teal-400 border border-slate-800">
-                ${item.price} F
+          <div class="bg-slate-900/40 border border-slate-900 rounded-3xl overflow-hidden flex flex-col shadow-lg backdrop-blur-md group hover:border-slate-800 transition-all duration-300">
+            <div class="relative aspect-square overflow-hidden bg-slate-950">
+              <img src="${finalImg}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" alt="${item.itemName}" loading="lazy">
+              <div class="absolute bottom-2.5 right-2.5 bg-slate-950/85 backdrop-blur-md px-2.5 py-1 rounded-xl text-xs font-black text-teal-400 border border-slate-800/80 shadow-md tracking-wide">
+                ${formattedPrice} <span class="text-[9px] text-teal-500 font-bold ml-0.5">FCFA</span>
               </div>
             </div>
-            <div class="p-3 flex flex-col flex-grow justify-between gap-1">
+            <div class="p-3.5 flex flex-col flex-grow justify-between gap-2.5">
               <div>
-                <h3 class="font-bold text-sm text-slate-100 line-clamp-1">${item.itemName}</h3>
-                <p class="text-[11px] text-slate-400 line-clamp-2 mt-0.5 font-light">${item.description}</p>
+                <h3 class="font-bold text-sm text-slate-100 tracking-tight line-clamp-1 group-hover:text-teal-400 transition-colors">${item.itemName}</h3>
+                <p class="text-[11px] text-slate-400 line-clamp-2 leading-relaxed mt-1 font-normal tracking-wide">${item.description}</p>
               </div>
-              <div class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold mt-1">${item.subcategory}</div>
+              <div class="text-[9px] text-slate-500 uppercase tracking-widest font-bold border-t border-slate-900/60 pt-2">${item.subcategory}</div>
             </div>
           </div>
         `;
